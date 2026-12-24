@@ -23,16 +23,41 @@ describe("handleAuthError", () => {
     expect(result.message).toBe("This app already has an account.");
   });
 
-  it("should return original message for unknown errors", () => {
-    const result = handleAuthError({ message: "Unknown error occurred" });
+  it("should show the server's own message from a ConvexError", () => {
+    const result = handleAuthError({
+      message: '[Request ID: 1] {"code":"INVALID"}',
+      data: { code: "INVALID", message: "Email or password is wrong." },
+    });
 
-    expect(result.message).toBe("Unknown error occurred");
+    expect(result.message).toBe("Email or password is wrong.");
+  });
+
+  it("should map the sign-in limit when Convex wraps the error", () => {
+    const result = handleAuthError(
+      new Error("Uncaught Error: TooManyFailedAttempts\n    at handler")
+    );
+
+    expect(result.message).toBe(
+      "Too many wrong tries. Wait a few minutes and try again."
+    );
+  });
+
+  it("should not show the hidden production error text", () => {
+    const result = handleAuthError(
+      new Error("[Request ID: 38937f2507d3613c] Server Error")
+    );
+
+    expect(result.message).toBe(
+      "Could not sign in. Check your connection and try again."
+    );
   });
 
   it("should handle errors without message", () => {
     const result = handleAuthError({});
 
-    expect(result.message).toBe("An authentication error occurred");
+    expect(result.message).toBe(
+      "Could not sign in. Check your connection and try again."
+    );
   });
 
   it("should include error code when available", () => {

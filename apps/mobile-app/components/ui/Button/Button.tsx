@@ -1,7 +1,9 @@
 import { Href, useRouter } from "expo-router";
 import React from "react";
-import { Pressable, PressableProps } from "react-native";
+import { ActivityIndicator, Pressable, PressableProps } from "react-native";
 import { cn } from "shared";
+
+import { COLORS } from "@/constants";
 
 import { HStack } from "../Stack/Stack";
 import Text from "../Text/Text";
@@ -84,6 +86,15 @@ const sizeStyles: Record<ButtonSize, { container: string; text: string }> = {
   },
 };
 
+const spinnerColors: Record<ButtonVariant, string> = {
+  primary: COLORS.onPrimary,
+  secondary: COLORS.text,
+  outline: COLORS.primary,
+  ghost: COLORS.primary,
+  link: COLORS.primary,
+  quietDanger: COLORS.danger,
+};
+
 const Button: React.FC<ButtonProps> = ({
   children,
   text,
@@ -135,6 +146,13 @@ const Button: React.FC<ButtonProps> = ({
     >
       <HStack spacing="sm" align="center" justify="center">
         {leftIcon && !loading ? leftIcon : null}
+        {loading ? (
+          <ActivityIndicator
+            size="small"
+            color={spinnerColors[variant]}
+            testID="button-loading"
+          />
+        ) : null}
         <Text
           className={cn(
             "text-center font-app-bold",

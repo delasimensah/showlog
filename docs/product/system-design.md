@@ -175,7 +175,7 @@ Files under `convex/`, one folder per area. Queries, mutations, and actions are 
 
 **`auth.ts`**
 
-- Password provider. `createOrUpdateUser` refuses a second account.
+- Password provider (`convex/lib/passwordProvider.ts`). The Scrypt password check runs in the sign-in action, because Convex stops the auth mutation after one second. `createOrUpdateUser` refuses a second account.
 
 **`lib/tvmaze.ts`** (internal helpers, used only by actions)
 

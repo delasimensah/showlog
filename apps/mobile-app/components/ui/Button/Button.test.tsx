@@ -140,7 +140,6 @@ describe("Button Component", () => {
       );
       expect(queryByTestId("left-icon")).toBeNull();
       expect(queryByTestId("right-icon")).toBeNull();
-      expect(queryByTestId("button-loading")).toBeNull();
       expect(getByText("Loading")).toBeTruthy();
     });
   });
@@ -231,11 +230,16 @@ describe("Button Component", () => {
   });
 
   describe("Loading State", () => {
-    it("keeps the label while loading", () => {
-      const { queryByTestId, getByText } = render(
+    it("shows no spinner when not loading", () => {
+      const { queryByTestId } = render(<Button text="Idle" />);
+      expect(queryByTestId("button-loading")).toBeNull();
+    });
+
+    it("shows a spinner beside the label while loading", () => {
+      const { getByTestId, getByText } = render(
         <Button text="Loading" loading />
       );
-      expect(queryByTestId("button-loading")).toBeNull();
+      expect(getByTestId("button-loading")).toBeTruthy();
       expect(getByText("Loading")).toBeTruthy();
     });
 

@@ -51,6 +51,17 @@ describe("SignInForm", () => {
     });
   });
 
+  it("shows a spinner on the button while signing in", async () => {
+    signIn.mockReturnValue(new Promise(() => {}));
+    const { getByLabelText, getByText, findByTestId } = render(<SignInForm />);
+
+    fireEvent.changeText(getByLabelText("Email"), "me@example.com");
+    fireEvent.changeText(getByLabelText("Password"), "secret-password");
+    fireEvent.press(getByText("Sign in"));
+
+    expect(await findByTestId("button-loading")).toBeTruthy();
+  });
+
   it("creates an account when that mode is on", async () => {
     signIn.mockResolvedValue(undefined);
     const { getByLabelText, getByText } = render(<SignInForm />);
