@@ -79,7 +79,7 @@ Every screen is built from these. One component each, used the same way everywhe
 
 **Create account:** the same screen, with a Name field above Email. The button reads Create account and the link reads "I already have an account". The name is saved on the account. The server refuses a second account with "This app already has an account.", shown under the button in danger red.
 
-**States:** the button shows a spinner while signing in. Wrong password: "Email or password is wrong." The password field starts hidden. A control on its right shows the characters, and the same control hides them again.
+**States:** the button shows a spinner while signing in. Wrong password: "Email or password is wrong." Ten wrong tries in an hour: "Too many wrong tries. Wait a few minutes and try again." Any other failure: "Could not sign in. Check your connection and try again." The password field starts hidden. A control on its right shows the characters, and the same control hides them again.
 
 **References:**
 

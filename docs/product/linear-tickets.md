@@ -24,7 +24,7 @@ Every ticket follows `.cursor/rules/` and the docs `mandatory-project-docs.mdc` 
 
 ## Status now
 
-- SHOW-1: **Done**. SHOW-2: **Done**. SHOW-3: **Done**. SHOW-4: **Done**. SHOW-5: **Done**. SHOW-6: **Done**. SHOW-7: **Done**. SHOW-8: **Done**. SHOW-9: **Done**. SHOW-10: **Done**. SHOW-11: **Done**. SHOW-12: **Todo**. SHOW-13: **Done**.
+- SHOW-1: **Done**. SHOW-2: **Done**. SHOW-3: **Done**. SHOW-4: **Done**. SHOW-5: **Done**. SHOW-6: **Done**. SHOW-7: **Done**. SHOW-8: **Done**. SHOW-9: **Done**. SHOW-10: **Done**. SHOW-11: **Done**. SHOW-12: **Todo**. SHOW-13: **Done**. SHOW-15: **Done**.
 
 ---
 
@@ -394,6 +394,34 @@ My Convex Free database reads and writes passed the 1 GB monthly cap after I add
 **Out of scope:** Watch season and watched up to here on a long show still read the whole show once each. The weekly Discover refresh still rewrites the pool.
 
 **Tested on:** simulator.
+
+---
+
+## SHOW-15. Signing in works and says what is happening
+
+**Status:** Done
+**Apps:** phone, Convex
+**Branch:** `feature/SHOW-15`
+**Screens:** Sign in (`docs/design/screens.md`).
+
+After my session ran out, signing back in failed with "Function execution timed out (maximum duration: 1s)". Convex Auth checks the password inside a mutation, and Convex stops a mutation after one second. The button also gave no sign that it was working, and every failure on production showed only "Server Error".
+
+**How it is built**
+
+- `convex/lib/passwordProvider.ts` replaces the stock Password provider. The Scrypt password check runs in the sign-in action. The auth mutation only compares the stored hash, so the ten-wrong-tries-an-hour limit still works. Stored passwords and the account stay as they were.
+- Known failures go to the phone as a `ConvexError`, because production Convex hides the text of any other error.
+- `handleAuthError` in `packages/shared` shows the server's message, or "Could not sign in. Check your connection and try again." instead of raw error text.
+- `Button` shows a spinner beside its label while `loading` is on.
+
+**Acceptance (yes or no)**
+
+- I can sign in on the production app.
+- The Sign in button shows a spinner until the app opens.
+- A wrong password shows "Email or password is wrong."
+- Ten wrong tries in an hour show "Too many wrong tries. Wait a few minutes and try again.", even with the right password.
+- A second sign-up shows "This app already has an account."
+
+**Tested on:** production iPhone app.
 
 ---
 

@@ -19,6 +19,7 @@ import type * as http from "../http.js";
 import type * as lib_discoverPool from "../lib/discoverPool.js";
 import type * as lib_errors from "../lib/errors.js";
 import type * as lib_functions from "../lib/functions.js";
+import type * as lib_passwordProvider from "../lib/passwordProvider.js";
 import type * as lib_progress from "../lib/progress.js";
 import type * as lib_showModel from "../lib/showModel.js";
 import type * as lib_singleAccount from "../lib/singleAccount.js";
@@ -55,6 +56,7 @@ declare const fullApi: ApiFromModules<{
   "lib/discoverPool": typeof lib_discoverPool;
   "lib/errors": typeof lib_errors;
   "lib/functions": typeof lib_functions;
+  "lib/passwordProvider": typeof lib_passwordProvider;
   "lib/progress": typeof lib_progress;
   "lib/showModel": typeof lib_showModel;
   "lib/singleAccount": typeof lib_singleAccount;
